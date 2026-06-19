@@ -1,0 +1,34 @@
+{
+	"schemaVersion": 1,
+	"id": "${id}",
+	"version": "${version}",
+	"name": "${name}",
+	"description": "This mod is a carpet addition for SDK minecraft server,it features some interesting and practical rules.",
+	"authors": [
+		"renzaifei"
+	],
+	"contact": {
+		"sources": "https://github.com/ren-zaifei/QuickShulkerPlus"
+	},
+	"license": "LGPLv3",
+	"icon": "icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.renzaifei.QuickShulkerPlus"
+		]
+	},
+	"mixins": [
+		"quick-shulker-plus.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=${fabric_loader}",
+		"minecraft": "${minecraft_support}",
+		"quickshulker": "*"
+	},
+	"custom": {
+		"modmenu": {
+			"parent": "quickshulker"
+		}
+	}
+}

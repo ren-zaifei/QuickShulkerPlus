@@ -1,0 +1,41 @@
+
+plugins {
+	id 'net.fabricmc.fabric-loom' version '1.15-SNAPSHOT' apply false
+	id 'net.fabricmc.fabric-loom-remap' version '1.15-SNAPSHOT' apply false
+	id "maven-publish"
+	id "com.replaymod.preprocess" version "c5abb4fb12"
+}
+
+preprocess {
+	def mc12100 = createNode("1.21", 1_21_00, "official")
+	def mc12101 = createNode("1.21.1", 1_21_01, "official")
+	def mc12102 = createNode("1.21.2", 1_21_02, "official")
+	def mc12103 = createNode("1.21.3", 1_21_03, "official")
+	def mc12104 = createNode("1.21.4", 1_21_04, "official")
+	def mc12105 = createNode("1.21.5", 1_21_05, "official")
+	def mc12108 = createNode("1.21.8", 1_21_08, "official")
+	def mc12110 = createNode("1.21.10", 1_21_10, "official")
+	def mc12111 = createNode("1.21.11", 1_21_11, "official")
+	def mc260100 = createNode("26.1", 26_01_00, "official")
+	def mc260101 = createNode("26.1.1", 26_01_01, "official")
+	def mc260102 = createNode("26.1.2", 26_01_02, "official")
+	def mc260200 = createNode("26.2", 26_02_00, "official")
+
+	mc12101.link(mc12100,null)
+	mc12102.link(mc12101,null)
+	mc12103.link(mc12102,null)
+	mc12104.link(mc12103,null)
+	mc12105.link(mc12104,null)
+	mc12108.link(mc12105,null)
+	mc12110.link(mc12108,null)
+	mc12111.link(mc12110,null)
+	mc260100.link(mc12111,null)
+	mc260101.link(mc260100,null)
+	mc260102.link(mc260101,null)
+	mc260200.link(mc260102,null)
+
+	for (final def node in getNodes()) {
+		findProject(node.project).ext.mcVersion = node.mcVersion
+	}
+}
+
